@@ -20,10 +20,18 @@ public class EventoRegistroServiceImpl implements EventoRegistroService {
 
     @Override
     public void registrar(SolicitudEvent evento) {
+        // Idempotencia: si el evento ya se guardó (ej. llegó de nuevo por un reintento), se ignora
+        if (evento.getEventId() != null && repository.existsByEventId(evento.getEventId())) {
+            log.info("Evento duplicado ignorado: eventId={}", evento.getEventId());
+            return;
+        }
+
         try {
             LocalDateTime fechaEvento = LocalDateTime.parse(evento.getTimestamp());
 
             EventoSolicitud entidad = new EventoSolicitud();
+            entidad.setEventId(evento.getEventId());
+            entidad.setCorrelationId(evento.getCorrelationId());
             entidad.setSolicitudId(evento.getId());
             entidad.setTipoEvento(evento.getTipo());
             entidad.setTipoTramite(evento.getTitulo());
