@@ -18,8 +18,9 @@ public class ReportConsumer {
 
     @KafkaListener(topics = "${report.kafka.topic}")
     public void recibir(@Payload SolicitudEvent evento) {
-        log.info("Evento recibido: tipo={}, solicitudId={}, estado={}",
-                evento.getTipo(), evento.getId(), evento.getEstado());
+        log.info("Evento recibido: tipo={}, solicitudId={}, estado={}, eventId={}, correlationId={}",
+                evento.getTipo(), evento.getId(), evento.getEstado(),
+                evento.getEventId(), evento.getCorrelationId());
         eventoRegistroService.registrar(evento);
     }
 }

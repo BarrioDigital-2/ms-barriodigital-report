@@ -11,6 +11,8 @@ import cl.duoc.ms_barriodigital_report.model.EventoSolicitud;
 
 public interface EventoSolicitudRepository extends JpaRepository<EventoSolicitud, Long> {
 
+    boolean existsByEventId(String eventId);
+
     long countByTipoEventoAndFechaEventoAfter(String tipoEvento, LocalDateTime fechaDesde);
 
     interface ConteoPorHora {
